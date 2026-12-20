@@ -11,6 +11,7 @@
   --accent-dark: #005bb8;
   --line: #e5e5ea;
   --surface: #ffffff;
+  --surface-soft: #fbfbfd;
 }
 
 * {
@@ -24,7 +25,9 @@
 body {
   margin: 0;
   min-width: 320px;
-  background: #f5f5f7;
+  background:
+    radial-gradient(ellipse at 50% -18%, rgba(0, 113, 227, 0.075), transparent 42rem),
+    #f5f5f7;
 }
 
 button,
@@ -89,7 +92,7 @@ input {
   color: var(--accent);
   font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0;
+  letter-spacing: 1.1px;
 }
 
 .intro h1 {
@@ -124,9 +127,9 @@ input {
   min-width: 0;
   padding: 30px;
   border: 1px solid rgba(0, 0, 0, 0.055);
-  border-radius: 22px;
+  border-radius: 24px;
   background: var(--surface);
-  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.055);
+  box-shadow: 0 12px 36px rgba(29, 29, 31, 0.055);
 }
 
 .panel-heading {
@@ -175,7 +178,7 @@ input {
   overflow: hidden;
   border: 1px solid #d2d2d7;
   border-radius: 10px;
-  background: #fbfbfd;
+  background: var(--surface-soft);
   transition: border-color 160ms ease, box-shadow 160ms ease, background 160ms ease;
 }
 
@@ -235,7 +238,7 @@ input {
   flex: 0 0 auto;
   place-items: center;
   border-radius: 8px;
-  background: #f5f5f7;
+  background: #e8f2fe;
   color: var(--accent);
   font-size: 15px;
 }
@@ -257,8 +260,8 @@ input {
 .expense-limit {
   padding: 6px 9px;
   border-radius: 7px;
-  background: #f5f5f7;
-  color: #424245;
+  background: #e8f2fe;
+  color: var(--accent-dark);
   font-size: 11px;
   font-weight: 600;
   white-space: nowrap;
@@ -323,18 +326,19 @@ input {
 
 .net-card {
   display: flex;
-  min-height: 138px;
+  min-height: 152px;
   flex-direction: column;
   justify-content: center;
   margin: 16px 0 20px;
   padding: 18px 20px;
-  border-radius: 16px;
-  background: #1d1d1f;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #0071e3 0%, #005bb8 100%);
   color: #fff;
+  box-shadow: 0 10px 24px rgba(0, 113, 227, 0.2);
 }
 
 .net-label {
-  color: #d2d2d7;
+  color: rgba(255, 255, 255, 0.82);
   font-size: 13px;
 }
 
@@ -347,7 +351,7 @@ input {
 }
 
 .net-caption {
-  color: #aeaeb2;
+  color: rgba(255, 255, 255, 0.78);
   font-size: 12px;
 }
 
@@ -374,7 +378,7 @@ input {
   color: #86868b;
   font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0;
+  letter-spacing: 0.7px;
 }
 
 .breakdown-row {
@@ -441,7 +445,7 @@ input {
   padding: 17px 18px;
   border: 1px solid #e5e5ea;
   border-radius: 14px;
-  background: rgba(255, 255, 255, 0.78);
+  background: rgba(255, 255, 255, 0.88);
 }
 
 .notice-icon {
@@ -476,7 +480,7 @@ input {
   padding: 28px;
   border: 1px solid rgba(0, 0, 0, 0.055);
   border-radius: 18px;
-  background: rgba(255, 255, 255, 0.82);
+  background: rgba(255, 255, 255, 0.9);
 }
 
 .sources h2 {
@@ -616,7 +620,7 @@ input {
 
   .input-suffix {
     padding-right: 8px;
-    font-size: 9px;
+    font-size: 11px;
   }
 
   .sources {

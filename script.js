@@ -91,17 +91,10 @@ function calculateSalary({
     educationExpensesAnnual + medicalExpensesAnnual,
     EXPENSE_DEDUCTION_CAP_ANNUAL,
   );
-  const taxableIncomeWithoutOtherAnnual = Math.max(
-    0,
-    annualGross -
-      annualInsurance -
-      annualPersonalAllowance -
-      annualDependentAllowance -
-      eligibleExpensesAnnual,
-  );
   const monthlyTaxableIncomeAnnual = Math.max(
     0,
-    annualGross -
+    annualGross +
+      otherIncomeAnnual -
       annualInsuranceAtCurrentRates -
       annualPersonalAllowance -
       annualDependentAllowance -
@@ -109,9 +102,14 @@ function calculateSalary({
   );
   const taxableIncomeAnnual = Math.max(
     0,
-    taxableIncomeWithoutOtherAnnual + otherIncomeAnnual,
+    annualGross +
+      otherIncomeAnnual -
+      annualInsurance -
+      annualPersonalAllowance -
+      annualDependentAllowance -
+      eligibleExpensesAnnual,
   );
-  const incomeTaxWithoutOtherAnnual = progressiveIncomeTax(
+  const monthlyIncomeTaxAnnual = progressiveIncomeTax(
     monthlyTaxableIncomeAnnual,
   );
   const incomeTaxAnnual = progressiveIncomeTax(taxableIncomeAnnual);
@@ -139,21 +137,23 @@ function calculateSalary({
     },
     monthly: {
       gross: grossMonthly,
-      otherIncome: 0,
+      otherIncome: Math.round(otherIncomeAnnual / MONTHS_PER_YEAR),
       socialInsurance: socialInsuranceMonthly,
       healthInsurance: healthInsuranceMonthly,
       unemploymentInsurance: unemploymentInsuranceMonthly,
-      incomeTax: Math.round(incomeTaxWithoutOtherAnnual / MONTHS_PER_YEAR),
-      deductions: Math.round(
-        (annualInsuranceAtCurrentRates + incomeTaxWithoutOtherAnnual) /
-          MONTHS_PER_YEAR,
-      ),
-      net: Math.round(
-        (annualGross -
-          annualInsuranceAtCurrentRates -
-          incomeTaxWithoutOtherAnnual) /
-          MONTHS_PER_YEAR,
-      ),
+      incomeTax: Math.round(monthlyIncomeTaxAnnual / MONTHS_PER_YEAR),
+      deductions:
+        socialInsuranceMonthly +
+        healthInsuranceMonthly +
+        unemploymentInsuranceMonthly +
+        Math.round(monthlyIncomeTaxAnnual / MONTHS_PER_YEAR),
+      net:
+        grossMonthly +
+        Math.round(otherIncomeAnnual / MONTHS_PER_YEAR) -
+        socialInsuranceMonthly -
+        healthInsuranceMonthly -
+        unemploymentInsuranceMonthly -
+        Math.round(monthlyIncomeTaxAnnual / MONTHS_PER_YEAR),
       familyAllowance: Math.round(annualFamilyAllowance / MONTHS_PER_YEAR),
       eligibleExpenses: Math.round(eligibleExpensesAnnual / MONTHS_PER_YEAR),
       taxableIncome: Math.round(monthlyTaxableIncomeAnnual / MONTHS_PER_YEAR),
@@ -168,7 +168,7 @@ const currencyFormatter = new Intl.NumberFormat("vi-VN", {
 });
 
 function formatCurrency(amount) {
-  return `${currencyFormatter.format(amount)} ₫`;
+  return `${currencyFormatter.format(amount)} đ`;
 }
 
 function readNonNegativeNumber(id) {
@@ -176,10 +176,10 @@ function readNonNegativeNumber(id) {
   return Number.isFinite(value) && value >= 0 ? value : 0;
 }
 
-function readThousandsAmount(id) {
+function readAmount(id) {
   const digits = document.getElementById(id).value.replace(/\D/g, "");
-  const thousands = Number(digits);
-  return Number.isFinite(thousands) ? thousands * 1_000 : 0;
+  const amount = Number(digits);
+  return Number.isFinite(amount) ? amount : 0;
 }
 
 function formatThousandsInput(input) {
@@ -212,17 +212,18 @@ let activePeriod = "monthly";
 function renderResults() {
   const dependents = Math.floor(readNonNegativeNumber("dependents"));
   const results = calculateSalary({
-    grossMonthly: readThousandsAmount("gross"),
-    insuranceBaseMonthly: readThousandsAmount("insurance-base"),
+    grossMonthly: readAmount("gross"),
+    insuranceBaseMonthly: readAmount("insurance-base"),
     dependents,
-    educationExpensesAnnual: readThousandsAmount("education"),
-    medicalExpensesAnnual: readThousandsAmount("medical"),
-    otherIncomeAnnual: readThousandsAmount("other-income"),
+    educationExpensesAnnual: readAmount("education"),
+    medicalExpensesAnnual: readAmount("medical"),
+    otherIncomeAnnual: readAmount("other-income"),
   });
   const periodResults = results[activePeriod];
   const isAnnual = activePeriod === "annual";
-  document.getElementById("other-income-field").hidden = !isAnnual;
-  document.getElementById("other-income-row").hidden = !isAnnual;
+  document.getElementById("other-income-result-label").textContent = isAnnual
+    ? "Thu nhập khác"
+    : "Thu nhập khác (bình quân)";
 
   document.getElementById("net-label").textContent = isAnnual
     ? "Thực nhận cả năm"
@@ -232,7 +233,9 @@ function renderResults() {
   );
   document.getElementById("net-caption").textContent = isAnnual
     ? `Bình quân ${formatCurrency(results.annual.averageMonthlyNet)} mỗi tháng`
-    : "Theo lương tháng, chưa gồm thưởng năm";
+    : readAmount("other-income") > 0
+      ? "Đã tính thu nhập khác bình quân trong năm"
+      : "Ước tính theo trần BHXH hiện hành";
   document.getElementById("period-label").textContent = isAnnual
     ? "Mỗi năm"
     : "Mỗi tháng";
@@ -259,7 +262,7 @@ function renderResults() {
 
   document.getElementById("calculation-note").textContent = isAnnual
     ? `Thu nhập khác được cộng vào thu nhập chịu thuế; không tính vào căn cứ đóng bảo hiểm. Chi phí giáo dục, y tế được tính tối đa ${formatCurrency(results.eligibleExpensesAnnual)} trong năm.`
-    : "Ước tính theo mức trần hiện hành, giả định giữ nguyên trong 12 tháng; chưa gồm thưởng hoặc thu nhập khác.";
+    : "Thuế được ước tính trên thu nhập cả năm và phân bổ theo tháng; thu nhập khác được tính bình quân. BHXH dùng trần hiện hành.";
 }
 
 for (const id of inputIds) {
