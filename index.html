@@ -39,8 +39,8 @@
               <span class="field-title">Lương Gross mỗi tháng</span>
               <span class="field-note">Tổng lương trước khi trừ bảo hiểm và thuế</span>
               <span class="input-wrap">
-                <input id="gross" name="gross" type="text" inputmode="numeric" pattern="[0-9.,]*" value="40.000" autocomplete="off" required>
-                <span class="input-suffix">nghìn ₫ / tháng</span>
+                <input id="gross" name="gross" type="text" inputmode="numeric" pattern="[0-9.,]*" value="40.000.000" autocomplete="off" required>
+                <span class="input-suffix">đ / tháng</span>
               </span>
             </label>
 
@@ -48,18 +48,18 @@
               <span class="field-title">Lương làm căn cứ đóng bảo hiểm</span>
               <span class="field-note">Dùng chung cho cả 3 khoản; hãy xét giới hạn áp dụng trước khi nhập</span>
               <span class="input-wrap">
-                <input id="insurance-base" name="insuranceBase" type="text" inputmode="numeric" pattern="[0-9.,]*" value="40.000" autocomplete="off" required>
-                <span class="input-suffix">nghìn ₫ / tháng</span>
+                <input id="insurance-base" name="insuranceBase" type="text" inputmode="numeric" pattern="[0-9.,]*" value="40.000.000" autocomplete="off" required>
+                <span class="input-suffix">đ / tháng</span>
               </span>
-              <span class="field-note">Trần BHXH hiện hành: 50,6 triệu/tháng từ 1/7/2026 (20 × 2,53 triệu). Kết quả năm 2026 tính 6 tháng đầu theo trần 46,8 triệu. BHYT và BHTN dùng mức nhập.</span>
+              <span class="field-note">BHXH chỉ tính tối đa 50,6 triệu/tháng từ 1/7/2026 (20 × 2,53 triệu), kể cả khi mức nhập cao hơn. Kết quả năm 2026 tính 6 tháng đầu theo trần 46,8 triệu. BHYT và BHTN dùng mức nhập.</span>
             </label>
 
-            <label class="field annual-income-field" id="other-income-field" for="other-income" hidden>
+            <label class="field annual-income-field" id="other-income-field" for="other-income">
               <span class="field-title">Thu nhập khác trong năm</span>
               <span class="field-note">Thưởng, lương tháng 13 và khoản chịu thuế khác</span>
               <span class="input-wrap">
                 <input id="other-income" name="otherIncome" type="text" inputmode="numeric" pattern="[0-9.,]*" value="0" autocomplete="off">
-                <span class="input-suffix">nghìn ₫ / năm</span>
+                <span class="input-suffix">đ / năm</span>
               </span>
             </label>
 
@@ -91,14 +91,14 @@
                 <span class="field-title">Giáo dục</span>
                 <span class="input-wrap">
                   <input id="education" name="education" type="text" inputmode="numeric" pattern="[0-9.,]*" value="0" autocomplete="off" required>
-                  <span class="input-suffix">nghìn ₫ / năm</span>
+                  <span class="input-suffix">đ / năm</span>
                 </span>
               </label>
               <label class="field" for="medical">
                 <span class="field-title">Y tế</span>
                 <span class="input-wrap">
                   <input id="medical" name="medical" type="text" inputmode="numeric" pattern="[0-9.,]*" value="0" autocomplete="off" required>
-                  <span class="input-suffix">nghìn ₫ / năm</span>
+                  <span class="input-suffix">đ / năm</span>
                 </span>
               </label>
             </div>
@@ -122,8 +122,8 @@
 
           <div class="net-card">
             <span id="net-label" class="net-label">Thực nhận mỗi tháng</span>
-            <output id="net-total" class="net-total" for="gross insurance-base dependents education medical other-income">0 ₫</output>
-            <span id="net-caption" class="net-caption">Tương đương 0 ₫ mỗi năm</span>
+            <output id="net-total" class="net-total" for="gross insurance-base dependents education medical other-income">0 đ</output>
+            <span id="net-caption" class="net-caption">Tương đương 0 đ mỗi năm</span>
           </div>
 
           <div class="breakdown">
@@ -133,44 +133,44 @@
             </div>
             <div class="breakdown-row">
               <span>Lương Gross</span>
-              <strong id="gross-result">0 ₫</strong>
+              <strong id="gross-result">0 đ</strong>
             </div>
-            <div class="breakdown-row" id="other-income-row" hidden>
-              <span>Thu nhập khác</span>
-              <strong id="other-income-result">0 ₫</strong>
+            <div class="breakdown-row" id="other-income-row">
+              <span id="other-income-result-label">Thu nhập khác (bình quân)</span>
+              <strong id="other-income-result">0 đ</strong>
             </div>
             <div class="breakdown-row">
               <span>Bảo hiểm xã hội <small>8%</small></span>
-              <strong id="social-insurance-result">0 ₫</strong>
+              <strong id="social-insurance-result">0 đ</strong>
             </div>
             <div class="breakdown-row">
               <span>Bảo hiểm y tế <small>1,5%</small></span>
-              <strong id="health-insurance-result">0 ₫</strong>
+              <strong id="health-insurance-result">0 đ</strong>
             </div>
             <div class="breakdown-row">
               <span>Bảo hiểm thất nghiệp <small>1%</small></span>
-              <strong id="unemployment-insurance-result">0 ₫</strong>
+              <strong id="unemployment-insurance-result">0 đ</strong>
             </div>
             <p class="breakdown-subhead">Căn cứ tính thuế TNCN</p>
             <div class="breakdown-row tax-base-row">
               <span>Giảm trừ gia cảnh</span>
-              <strong id="family-allowance-result">0 ₫</strong>
+              <strong id="family-allowance-result">0 đ</strong>
             </div>
             <div class="breakdown-row tax-base-row">
               <span>Chi phí y tế, giáo dục được trừ</span>
-              <strong id="eligible-expenses-result">0 ₫</strong>
+              <strong id="eligible-expenses-result">0 đ</strong>
             </div>
             <div class="breakdown-row tax-base-row">
               <span>Thu nhập tính thuế</span>
-              <strong id="taxable-income-result">0 ₫</strong>
+              <strong id="taxable-income-result">0 đ</strong>
             </div>
             <div class="breakdown-row">
               <span>Thuế thu nhập cá nhân</span>
-              <strong id="income-tax-result">0 ₫</strong>
+              <strong id="income-tax-result">0 đ</strong>
             </div>
             <div class="breakdown-row deduction-row">
               <span>Tổng khấu trừ</span>
-              <strong id="deductions-result">0 ₫</strong>
+              <strong id="deductions-result">0 đ</strong>
             </div>
           </div>
 
@@ -180,7 +180,7 @@
 
       <aside class="notice">
         <span class="notice-icon" aria-hidden="true">i</span>
-        <p><strong>Lưu ý:</strong> Đây là công cụ ước tính cho người lao động cư trú tại Việt Nam. Thu nhập khác chỉ được tính trong chế độ năm; mức lương đóng BHYT/BHTN có thể có căn cứ và trần riêng. Chi phí y tế, giáo dục chỉ được trừ khi đáp ứng điều kiện luật định. Vui lòng kiểm tra với bộ phận nhân sự hoặc cơ quan thuế khi quyết toán.</p>
+        <p><strong>Lưu ý:</strong> Đây là công cụ ước tính cho người lao động cư trú tại Việt Nam. Thu nhập khác được cộng vào thu nhập tính thuế cả năm và phân bổ bình quân khi xem theo tháng; mức lương đóng BHYT/BHTN có thể có căn cứ và trần riêng. Chi phí y tế, giáo dục chỉ được trừ khi đáp ứng điều kiện luật định. Vui lòng kiểm tra với bộ phận nhân sự hoặc cơ quan thuế khi quyết toán.</p>
       </aside>
 
       <section class="sources" aria-labelledby="sources-title">
