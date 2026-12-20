@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f5f7fb">
+    <meta name="theme-color" content="#f5f5f7">
     <meta name="description" content="Ước tính lương thực nhận gross to net tại Việt Nam theo tháng và năm.">
     <title>Tính lương Gross → Net | SalCal</title>
     <link rel="stylesheet" href="style.css">
@@ -12,17 +12,16 @@
   <body>
     <header class="topbar">
       <a class="brand" href="#" aria-label="SalCal - trang chủ">
-        <span class="brand-mark" aria-hidden="true">S</span>
         <span>salcal<span class="brand-dot">.</span></span>
       </a>
-      <span class="law-badge"><span aria-hidden="true">●</span> Ước tính theo quy định 2026</span>
+      <span class="law-badge">Quy định 2026</span>
     </header>
 
     <main class="page-shell">
       <section class="intro" aria-labelledby="page-title">
-        <p class="eyebrow">CÔNG CỤ TÍNH LƯƠNG</p>
-        <h1 id="page-title">Lương thực nhận,<br><span>tính thật dễ.</span></h1>
-        <p class="intro-copy">Biết rõ mỗi tháng bạn nhận về bao nhiêu sau bảo hiểm và thuế thu nhập cá nhân.</p>
+        <p class="eyebrow">Công cụ tính lương</p>
+        <h1 id="page-title">Lương thực nhận,<br><span>tính rõ từng khoản.</span></h1>
+        <p class="intro-copy">Ước tính lương Net sau bảo hiểm và thuế thu nhập cá nhân.</p>
       </section>
 
       <div class="calculator">
@@ -40,8 +39,8 @@
               <span class="field-title">Lương Gross mỗi tháng</span>
               <span class="field-note">Tổng lương trước khi trừ bảo hiểm và thuế</span>
               <span class="input-wrap">
-                <input id="gross" name="gross" type="number" min="0" step="100000" value="40000000" inputmode="decimal" required>
-                <span class="input-suffix">₫ / tháng</span>
+                <input id="gross" name="gross" type="text" inputmode="numeric" pattern="[0-9.,]*" value="40.000" autocomplete="off" required>
+                <span class="input-suffix">nghìn ₫ / tháng</span>
               </span>
             </label>
 
@@ -49,8 +48,18 @@
               <span class="field-title">Lương làm căn cứ đóng bảo hiểm</span>
               <span class="field-note">Dùng chung cho cả 3 khoản; hãy xét giới hạn áp dụng trước khi nhập</span>
               <span class="input-wrap">
-                <input id="insurance-base" name="insuranceBase" type="number" min="0" step="100000" value="40000000" inputmode="decimal" required>
-                <span class="input-suffix">₫ / tháng</span>
+                <input id="insurance-base" name="insuranceBase" type="text" inputmode="numeric" pattern="[0-9.,]*" value="40.000" autocomplete="off" required>
+                <span class="input-suffix">nghìn ₫ / tháng</span>
+              </span>
+              <span class="field-note">Trần BHXH hiện hành: 50,6 triệu/tháng từ 1/7/2026 (20 × 2,53 triệu). Kết quả năm 2026 tính 6 tháng đầu theo trần 46,8 triệu. BHYT và BHTN dùng mức nhập.</span>
+            </label>
+
+            <label class="field annual-income-field" id="other-income-field" for="other-income" hidden>
+              <span class="field-title">Thu nhập khác trong năm</span>
+              <span class="field-note">Thưởng, lương tháng 13 và khoản chịu thuế khác</span>
+              <span class="input-wrap">
+                <input id="other-income" name="otherIncome" type="text" inputmode="numeric" pattern="[0-9.,]*" value="0" autocomplete="off">
+                <span class="input-suffix">nghìn ₫ / năm</span>
               </span>
             </label>
 
@@ -81,15 +90,15 @@
               <label class="field" for="education">
                 <span class="field-title">Giáo dục</span>
                 <span class="input-wrap">
-                  <input id="education" name="education" type="number" min="0" step="100000" value="0" inputmode="decimal" required>
-                  <span class="input-suffix">₫ / năm</span>
+                  <input id="education" name="education" type="text" inputmode="numeric" pattern="[0-9.,]*" value="0" autocomplete="off" required>
+                  <span class="input-suffix">nghìn ₫ / năm</span>
                 </span>
               </label>
               <label class="field" for="medical">
                 <span class="field-title">Y tế</span>
                 <span class="input-wrap">
-                  <input id="medical" name="medical" type="number" min="0" step="100000" value="0" inputmode="decimal" required>
-                  <span class="input-suffix">₫ / năm</span>
+                  <input id="medical" name="medical" type="text" inputmode="numeric" pattern="[0-9.,]*" value="0" autocomplete="off" required>
+                  <span class="input-suffix">nghìn ₫ / năm</span>
                 </span>
               </label>
             </div>
@@ -113,7 +122,7 @@
 
           <div class="net-card">
             <span id="net-label" class="net-label">Thực nhận mỗi tháng</span>
-            <output id="net-total" class="net-total" for="gross insurance-base dependents education medical">0 ₫</output>
+            <output id="net-total" class="net-total" for="gross insurance-base dependents education medical other-income">0 ₫</output>
             <span id="net-caption" class="net-caption">Tương đương 0 ₫ mỗi năm</span>
           </div>
 
@@ -125,6 +134,10 @@
             <div class="breakdown-row">
               <span>Lương Gross</span>
               <strong id="gross-result">0 ₫</strong>
+            </div>
+            <div class="breakdown-row" id="other-income-row" hidden>
+              <span>Thu nhập khác</span>
+              <strong id="other-income-result">0 ₫</strong>
             </div>
             <div class="breakdown-row">
               <span>Bảo hiểm xã hội <small>8%</small></span>
@@ -167,7 +180,7 @@
 
       <aside class="notice">
         <span class="notice-icon" aria-hidden="true">i</span>
-        <p><strong>Lưu ý:</strong> Đây là công cụ ước tính cho người lao động cư trú, có thu nhập từ tiền lương tại Việt Nam. Kết quả giả định cùng một mức lương trong 12 tháng, áp dụng biểu thuế năm 2026; chưa tính thu nhập khác, khoản miễn thuế, thay đổi lương/chính sách giữa năm hoặc trường hợp đặc biệt. Chi phí y tế, giáo dục chỉ được trừ khi đáp ứng điều kiện luật định. Vui lòng kiểm tra với bộ phận nhân sự hoặc cơ quan thuế khi quyết toán.</p>
+        <p><strong>Lưu ý:</strong> Đây là công cụ ước tính cho người lao động cư trú tại Việt Nam. Thu nhập khác chỉ được tính trong chế độ năm; mức lương đóng BHYT/BHTN có thể có căn cứ và trần riêng. Chi phí y tế, giáo dục chỉ được trừ khi đáp ứng điều kiện luật định. Vui lòng kiểm tra với bộ phận nhân sự hoặc cơ quan thuế khi quyết toán.</p>
       </aside>
 
       <section class="sources" aria-labelledby="sources-title">
@@ -178,13 +191,14 @@
         <ul>
           <li><span>Thuế TNCN, giảm trừ gia cảnh và biểu thuế lũy tiến năm 2026</span><strong>Luật 109/2025/QH15</strong></li>
           <li><span>Điều kiện giảm trừ chi phí giáo dục, y tế</span><strong>Nghị định 253/2026/NĐ-CP</strong></li>
-          <li><span>Tỷ lệ đóng BHXH bắt buộc của người lao động</span><strong>Luật 41/2024/QH15</strong></li>
+          <li><span>Tỷ lệ và trần tiền lương đóng BHXH bắt buộc</span><strong>Luật 41/2024/QH15</strong></li>
         </ul>
         <div class="source-links">
+          <a href="https://hanoi.baohiemxahoi.gov.vn/tintuc/Pages/chinh-sach-moi.aspx?CateID=0&amp;ItemID=36492&amp;OtItem=date" target="_blank" rel="noreferrer">Mức trần BHXH (BHXH Hà Nội) <span aria-hidden="true">↗</span></a>
           <a href="https://xaydungchinhsach.chinhphu.vn/" target="_blank" rel="noreferrer">Cổng thông tin chính sách Chính phủ <span aria-hidden="true">↗</span></a>
           <a href="https://vanban.chinhphu.vn/" target="_blank" rel="noreferrer">Cơ sở dữ liệu văn bản Chính phủ <span aria-hidden="true">↗</span></a>
         </div>
-        <p class="source-disclaimer">Cả 3 khoản bảo hiểm dùng chung mức căn cứ bạn nhập; căn cứ và mức trần thực tế có thể khác theo từng loại bảo hiểm, thời điểm và vùng. Ứng dụng không tự xác định mức lương căn cứ hoặc mức trần.</p>
+        <p class="source-disclaimer">Ứng dụng áp trần BHXH 50,6 triệu đồng/tháng từ 1/7/2026; phép tính năm 2026 áp dụng 46,8 triệu đồng trong 6 tháng đầu và 50,6 triệu đồng trong 6 tháng cuối. BHYT và BHTN ước tính theo mức căn cứ nhập chung, không tự áp trần riêng.</p>
       </section>
     </main>
 
