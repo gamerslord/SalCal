@@ -9,10 +9,11 @@ Mở `index.html` trong trình duyệt. Không cần cài đặt thư viện ho�
 ## Phạm vi tính
 
 - Ước tính cho người lao động cư trú có thu nhập từ tiền lương, theo kỳ tính thuế năm 2026.
-- Kết quả tháng là mức bình quân từ phép tính cả năm; giả định mức lương và chính sách không đổi trong 12 tháng.
-- Tỷ lệ bảo hiểm phía người lao động: BHXH 8%, BHYT 1,5%, BHTN 1%. Cả ba khoản dùng chung mức căn cứ người dùng nhập; cần tự xét trần và khác biệt căn cứ theo từng loại bảo hiểm.
+- Các ô tiền nhập theo đơn vị nghìn đồng; ứng dụng tự chèn dấu chấm phân tách hàng nghìn.
+- BHXH phía người lao động áp dụng tỷ lệ 8%; trần 50,6 triệu đồng/tháng từ ngày 1/7/2026 (20 lần mức lương cơ sở 2,53 triệu đồng). Phép tính năm 2026 áp dụng trần 46,8 triệu trong 6 tháng đầu năm và trần mới trong 6 tháng cuối. BHYT 1,5% và BHTN 1% vẫn ước tính trên mức căn cứ nhập chung; trần và căn cứ thực tế có thể khác.
+- Kết quả tháng giả định lương không đổi và dùng mức trần hiện hành trong 12 tháng, chưa gồm thu nhập khác. Kết quả năm tính thay đổi trần từ tháng 7/2026, và có thể cộng thêm thưởng, lương tháng 13 cùng khoản thu nhập khác chịu thuế; các khoản này không được tính vào căn cứ đóng bảo hiểm trong mô hình.
 - Giảm trừ gia cảnh được tính ở mức 15,5 triệu đồng/tháng cho bản thân và 6,2 triệu đồng/tháng cho mỗi người phụ thuộc đã đăng ký.
 - Chi phí giáo dục và y tế là tổng khoản trong năm, chỉ tính khi đủ điều kiện theo quy định; tổng mức giảm trừ không quá 47 triệu đồng/năm.
-- Không xử lý khoản thu nhập miễn thuế, nguồn thu nhập khác, thay đổi lương/chính sách trong năm hoặc trường hợp thuế đặc biệt.
+- Không xử lý khoản thu nhập miễn thuế, thay đổi lương/chính sách trong năm hoặc trường hợp thuế đặc biệt; thu nhập khác được giả định là khoản chịu thuế.
 
-Tham khảo Luật Thuế thu nhập cá nhân 109/2025/QH15, Nghị định 253/2026/NĐ-CP và Luật Bảo hiểm xã hội 2024. Liên kết cổng thông tin chính thức nằm trong giao diện. Công cụ chỉ cung cấp số liệu ước tính, không thay thế tư vấn thuế hoặc quyết toán.
+Tham khảo Luật Thuế thu nhập cá nhân 109/2025/QH15, Nghị định 253/2026/NĐ-CP và Luật Bảo hiểm xã hội 2024. Mức tham chiếu và quy tắc thuế được cấu hình thủ công trong mã nguồn; cần xác nhận văn bản mới trước khi dùng kết quả chính thức. Liên kết cổng thông tin chính thức nằm trong giao diện. Công cụ chỉ cung cấp số liệu ước tính, không thay thế tư vấn thuế hoặc quyết toán.
