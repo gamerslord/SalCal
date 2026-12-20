@@ -1,1 +1,196 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7fb">
+    <meta name="description" content="Ước tính lương thực nhận gross to net tại Việt Nam theo tháng và năm.">
+    <title>Tính lương Gross → Net | SalCal</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="SalCal - trang chủ">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span>salcal<span class="brand-dot">.</span></span>
+      </a>
+      <span class="law-badge"><span aria-hidden="true">●</span> Ước tính theo quy định 2026</span>
+    </header>
 
+    <main class="page-shell">
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">CÔNG CỤ TÍNH LƯƠNG</p>
+        <h1 id="page-title">Lương thực nhận,<br><span>tính thật dễ.</span></h1>
+        <p class="intro-copy">Biết rõ mỗi tháng bạn nhận về bao nhiêu sau bảo hiểm và thuế thu nhập cá nhân.</p>
+      </section>
+
+      <div class="calculator">
+        <section class="panel input-panel" aria-labelledby="input-title">
+          <div class="panel-heading">
+            <div>
+              <p class="section-kicker">THÔNG TIN CỦA BẠN</p>
+              <h2 id="input-title">Nhập mức lương</h2>
+            </div>
+            <span class="step-number">01</span>
+          </div>
+
+          <form id="salary-form">
+            <label class="field" for="gross">
+              <span class="field-title">Lương Gross mỗi tháng</span>
+              <span class="field-note">Tổng lương trước khi trừ bảo hiểm và thuế</span>
+              <span class="input-wrap">
+                <input id="gross" name="gross" type="number" min="0" step="100000" value="40000000" inputmode="decimal" required>
+                <span class="input-suffix">₫ / tháng</span>
+              </span>
+            </label>
+
+            <label class="field" for="insurance-base">
+              <span class="field-title">Lương làm căn cứ đóng bảo hiểm</span>
+              <span class="field-note">Dùng chung cho cả 3 khoản; hãy xét giới hạn áp dụng trước khi nhập</span>
+              <span class="input-wrap">
+                <input id="insurance-base" name="insuranceBase" type="number" min="0" step="100000" value="40000000" inputmode="decimal" required>
+                <span class="input-suffix">₫ / tháng</span>
+              </span>
+            </label>
+
+            <div class="field-grid">
+              <label class="field" for="dependents">
+                <span class="field-title">Người phụ thuộc</span>
+                <span class="field-note">Đã đăng ký giảm trừ</span>
+                <span class="input-wrap">
+                  <input id="dependents" name="dependents" type="number" min="0" step="1" value="0" inputmode="numeric" required>
+                  <span class="input-suffix">người</span>
+                </span>
+              </label>
+              <div class="field-hint" aria-label="Mức giảm trừ gia cảnh năm 2026">
+                <span class="hint-icon" aria-hidden="true">↳</span>
+                <span>Giảm trừ bản thân<br><strong>15,5 triệu/tháng</strong></span>
+              </div>
+            </div>
+
+            <div class="expense-heading">
+              <div>
+                <span class="field-title">Chi phí được giảm trừ</span>
+                <span class="field-note">Tổng chi phí trong năm, nếu đủ điều kiện</span>
+              </div>
+              <span class="expense-limit">Tối đa 47 triệu/năm</span>
+            </div>
+
+            <div class="field-grid expenses">
+              <label class="field" for="education">
+                <span class="field-title">Giáo dục</span>
+                <span class="input-wrap">
+                  <input id="education" name="education" type="number" min="0" step="100000" value="0" inputmode="decimal" required>
+                  <span class="input-suffix">₫ / năm</span>
+                </span>
+              </label>
+              <label class="field" for="medical">
+                <span class="field-title">Y tế</span>
+                <span class="input-wrap">
+                  <input id="medical" name="medical" type="number" min="0" step="100000" value="0" inputmode="decimal" required>
+                  <span class="input-suffix">₫ / năm</span>
+                </span>
+              </label>
+            </div>
+            <p class="eligibility-note">Chỉ tính khoản chi đủ điều kiện theo quy định và có chứng từ hợp lệ. Tổng giảm trừ giáo dục, y tế không vượt quá 47 triệu đồng/năm.</p>
+          </form>
+        </section>
+
+        <section class="panel result-panel" aria-labelledby="result-title" aria-live="polite">
+          <div class="panel-heading result-heading">
+            <div>
+              <p class="section-kicker">KẾT QUẢ ƯỚC TÍNH</p>
+              <h2 id="result-title">Lương Net của bạn</h2>
+            </div>
+            <span class="step-number">02</span>
+          </div>
+
+          <div class="period-switch" role="group" aria-label="Chọn kỳ xem kết quả">
+            <button type="button" class="period-button is-active" data-period="monthly" aria-pressed="true">Theo tháng</button>
+            <button type="button" class="period-button" data-period="annual" aria-pressed="false">Theo năm</button>
+          </div>
+
+          <div class="net-card">
+            <span id="net-label" class="net-label">Thực nhận mỗi tháng</span>
+            <output id="net-total" class="net-total" for="gross insurance-base dependents education medical">0 ₫</output>
+            <span id="net-caption" class="net-caption">Tương đương 0 ₫ mỗi năm</span>
+          </div>
+
+          <div class="breakdown">
+            <div class="breakdown-heading">
+              <h3>Chi tiết khấu trừ</h3>
+              <span id="period-label">Mỗi tháng</span>
+            </div>
+            <div class="breakdown-row">
+              <span>Lương Gross</span>
+              <strong id="gross-result">0 ₫</strong>
+            </div>
+            <div class="breakdown-row">
+              <span>Bảo hiểm xã hội <small>8%</small></span>
+              <strong id="social-insurance-result">0 ₫</strong>
+            </div>
+            <div class="breakdown-row">
+              <span>Bảo hiểm y tế <small>1,5%</small></span>
+              <strong id="health-insurance-result">0 ₫</strong>
+            </div>
+            <div class="breakdown-row">
+              <span>Bảo hiểm thất nghiệp <small>1%</small></span>
+              <strong id="unemployment-insurance-result">0 ₫</strong>
+            </div>
+            <p class="breakdown-subhead">Căn cứ tính thuế TNCN</p>
+            <div class="breakdown-row tax-base-row">
+              <span>Giảm trừ gia cảnh</span>
+              <strong id="family-allowance-result">0 ₫</strong>
+            </div>
+            <div class="breakdown-row tax-base-row">
+              <span>Chi phí y tế, giáo dục được trừ</span>
+              <strong id="eligible-expenses-result">0 ₫</strong>
+            </div>
+            <div class="breakdown-row tax-base-row">
+              <span>Thu nhập tính thuế</span>
+              <strong id="taxable-income-result">0 ₫</strong>
+            </div>
+            <div class="breakdown-row">
+              <span>Thuế thu nhập cá nhân</span>
+              <strong id="income-tax-result">0 ₫</strong>
+            </div>
+            <div class="breakdown-row deduction-row">
+              <span>Tổng khấu trừ</span>
+              <strong id="deductions-result">0 ₫</strong>
+            </div>
+          </div>
+
+          <p id="calculation-note" class="calculation-note">Thuế tháng được ước tính bằng cách phân bổ thuế cả năm đều cho 12 tháng.</p>
+        </section>
+      </div>
+
+      <aside class="notice">
+        <span class="notice-icon" aria-hidden="true">i</span>
+        <p><strong>Lưu ý:</strong> Đây là công cụ ước tính cho người lao động cư trú, có thu nhập từ tiền lương tại Việt Nam. Kết quả giả định cùng một mức lương trong 12 tháng, áp dụng biểu thuế năm 2026; chưa tính thu nhập khác, khoản miễn thuế, thay đổi lương/chính sách giữa năm hoặc trường hợp đặc biệt. Chi phí y tế, giáo dục chỉ được trừ khi đáp ứng điều kiện luật định. Vui lòng kiểm tra với bộ phận nhân sự hoặc cơ quan thuế khi quyết toán.</p>
+      </aside>
+
+      <section class="sources" aria-labelledby="sources-title">
+        <div>
+          <p class="section-kicker">CƠ SỞ THAM KHẢO</p>
+          <h2 id="sources-title">Quy định áp dụng</h2>
+        </div>
+        <ul>
+          <li><span>Thuế TNCN, giảm trừ gia cảnh và biểu thuế lũy tiến năm 2026</span><strong>Luật 109/2025/QH15</strong></li>
+          <li><span>Điều kiện giảm trừ chi phí giáo dục, y tế</span><strong>Nghị định 253/2026/NĐ-CP</strong></li>
+          <li><span>Tỷ lệ đóng BHXH bắt buộc của người lao động</span><strong>Luật 41/2024/QH15</strong></li>
+        </ul>
+        <div class="source-links">
+          <a href="https://xaydungchinhsach.chinhphu.vn/" target="_blank" rel="noreferrer">Cổng thông tin chính sách Chính phủ <span aria-hidden="true">↗</span></a>
+          <a href="https://vanban.chinhphu.vn/" target="_blank" rel="noreferrer">Cơ sở dữ liệu văn bản Chính phủ <span aria-hidden="true">↗</span></a>
+        </div>
+        <p class="source-disclaimer">Cả 3 khoản bảo hiểm dùng chung mức căn cứ bạn nhập; căn cứ và mức trần thực tế có thể khác theo từng loại bảo hiểm, thời điểm và vùng. Ứng dụng không tự xác định mức lương căn cứ hoặc mức trần.</p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>salcal<span class="brand-dot">.</span></span>
+      <span>Rõ ràng từng khoản, vững vàng mỗi tháng.</span>
+    </footer>
+  </body>
+</html>
